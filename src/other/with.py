@@ -1,4 +1,5 @@
 import time
+from contextlib import contextmanager
 from types import TracebackType
 
 
@@ -25,3 +26,19 @@ with Timer() as t:
     total = sum(i * i for i in range(5_000_000))
 
 print(f"result: {t.elapsed:.4f}s")
+
+
+@contextmanager
+def timer():
+    print("計測開始")
+    start = time.perf_counter()
+    try:
+        yield
+    finally:
+        end = time.perf_counter()
+        elapsed = end - start
+        print(f"計測終了：{elapsed:.4f}s")
+
+
+with timer():
+    sum(range(100000))
