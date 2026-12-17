@@ -1,6 +1,4 @@
-"""
-List all possible arrangements of the queens so that no two queens occupy the same row or column.
-"""
+"""List all possible arrangements of the queens so that no two queens occupy the same row or column."""
 
 COLUMN_COUNT = 8
 

@@ -6,7 +6,7 @@ from algo.chapters.chapter_03_search_hash.chaining import ChainedHash
 
 
 def test_add_and_search() -> None:
-    """add then search returns the value."""
+    """Add then search returns the value."""
     h: ChainedHash[str, int] = ChainedHash(10)
     assert h.add("a", 1) is True
     assert h.search("a") == 1
@@ -27,7 +27,7 @@ def test_add_duplicate_returns_false() -> None:
 
 
 def test_remove() -> None:
-    """remove returns True and key is no longer findable."""
+    """Remove returns True and key is no longer findable."""
     h: ChainedHash[str, int] = ChainedHash(10)
     h.add("k", 99)
     assert h.remove("k") is True
@@ -42,7 +42,7 @@ def test_remove_missing() -> None:
 
 def test_zero_capacity_raises() -> None:
     """Capacity 0 raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"The capacity cannot be set to less than one\."):
         ChainedHash[str, int](0)
 
 

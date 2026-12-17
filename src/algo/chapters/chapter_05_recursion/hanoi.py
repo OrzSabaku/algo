@@ -6,14 +6,14 @@ type DiskInfo = dict[Literal["count", "src", "dst"], int]
 
 
 def _hanoi(disk_count: int, src_axis: int, dst_axis: int) -> list[DiskInfo]:
-    """Internal recursive helper; handles the disk_count=1 base case."""
+    """Solve the tower of Hanoi recursively, including the disk_count=1 base case."""
     middle_axis = 6 - src_axis - dst_axis
     if disk_count == 1:
         return [{"count": 1, "src": src_axis, "dst": dst_axis}]
     left_moves = _hanoi(disk_count - 1, src_axis, middle_axis)
     center_entry: DiskInfo = {"count": disk_count, "src": src_axis, "dst": dst_axis}
     right_moves = _hanoi(disk_count - 1, middle_axis, dst_axis)
-    return left_moves + [center_entry] + right_moves
+    return [*left_moves, center_entry, *right_moves]
 
 
 def move(disk_count: int, src_axis: int, dst_axis: int) -> list[DiskInfo]:

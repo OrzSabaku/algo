@@ -14,21 +14,45 @@ src = ["src"]
 target-version = "py314"
 
 [tool.ruff.lint]
-ignore = ["E501"]
-select = ["E", "F", "I", "PL"]
+select = ["ALL"]
+ignore = [
+  "COM812", # Conflicts with ruff format.
+  "D203",   # Conflicts with D211.
+  "D213",   # Conflicts with D212.
+  "E501",   # Line length is handled by the formatter.
+  "EM101",  # Inline exception messages are acceptable in practice code.
+  "EM102",
+  "ERA001", # Commented-out code is used as study notes.
+  "RUF001", # Japanese punctuation in comments and strings.
+  "RUF002",
+  "RUF003",
+  "S311",   # Non-cryptographic randomness is fine here.
+  "T201",   # Practice scripts print results.
+  "TC003",  # Keep runtime annotations simple without TYPE_CHECKING blocks.
+  "TRY003",
+]
 
 [tool.ruff.lint.extend-per-file-ignores]
 "tests/**/*.py" = ["S101", "PLR2004"]
+"src/algo/chapters/chapter_03_search_hash/chaining.py" = ["A003"]
+"src/algo/chapters/chapter_04_stacks_queues/fixed_stack.py" = ["N818"]
+"src/other/with.py" = ["N999"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--tb=short"
+strict = true
+filterwarnings = ["error"]
 
 [tool.coverage.run]
 source = ["src"]
 
 [tool.coverage.report]
 show_missing = true
+fail_under = 80
+exclude_also = [
+  "if __name__ == .__main__.:",
+]
 
 [tool.pyright]
 include = ["src", "main.py"]
@@ -43,7 +67,7 @@ extraPaths = ["src"]
 dev = [
   "pre-commit>=4.3.0",
   "pyright>=1.1",
-  "pytest>=8.3.5",
+  "pytest>=9.0",
   "pytest-cov>=6.1.0",
   "ruff>=0.15.4",
 ]

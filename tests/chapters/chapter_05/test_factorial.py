@@ -19,12 +19,12 @@ def test_known_values() -> None:
 
 
 def test_matches_math_factorial() -> None:
-    """factorial matches math.factorial for n in 0..10."""
+    """Factorial matches math.factorial for n in 0..10."""
     for n in range(11):
         assert factorial(n) == math.factorial(n)
 
 
 def test_negative_raises() -> None:
     """Negative n raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"n must be a non-negative number\."):
         factorial(-1)

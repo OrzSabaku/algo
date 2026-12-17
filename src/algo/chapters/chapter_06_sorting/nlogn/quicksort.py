@@ -1,16 +1,14 @@
-"""Quicksort implementations and tests."""
+"""Quicksort implementations."""
 
-import random
-import unittest
-from typing import Sequence
+from collections.abc import Sequence
 
 from algo.chapters.chapter_06_sorting.sort import shuttle_sort
 from algo.chapters.core.supports_less_than import SupportsLT
 
 
 def partition_using_qsort[T: SupportsLT](src: list[T]) -> None:
-    """
-    This function demonstrates the partitioning process of quicksort.
+    """Demonstrate the partitioning process of quicksort.
+
     It does not sort the list, but rather shows how the list is partitioned around a pivot.
 
     There are two methods of performing the partitioning:
@@ -55,6 +53,7 @@ def quick_sort[T: SupportsLT](src: Sequence[T]) -> list[T]:
 
     Returns:
         A new sorted list containing all elements of ``src``.
+
     """
 
     def quick_sort_impl(src: list[T], left: int, right: int) -> None:
@@ -85,7 +84,9 @@ def quick_sort[T: SupportsLT](src: Sequence[T]) -> list[T]:
     return rslt
 
 
-def quick_sort2[T: SupportsLT](src: Sequence[T], max_partition_len: int = 10) -> list[T]:
+def quick_sort2[T: SupportsLT](  # noqa: C901
+    src: Sequence[T], max_partition_len: int = 10
+) -> list[T]:
     """Return a new list sorted using an iterative, optimised quicksort.
 
     Uses three improvements over the basic quicksort:
@@ -95,21 +96,23 @@ def quick_sort2[T: SupportsLT](src: Sequence[T], max_partition_len: int = 10) ->
     2. **Insertion sort for small partitions** – partitions shorter than
        ``max_partition_len`` are handled by :func:`shuttle_sort`, which is
        faster for nearly-sorted data.
-    3. **Larger partition first** – the larger sub-array is pushed onto the
-       stack last so that the smaller sub-array is processed first, keeping
+    3. **Smaller partition first** – the larger sub-array is pushed onto the
+       stack first so that the smaller sub-array is processed first, keeping
        the maximum stack depth at O(log n).
 
     Args:
         src: Input sequence to sort.
         max_partition_len: Partitions with fewer than this many elements are
-            sorted with insertion sort instead of recursing further.
+            sorted with insertion sort. The minimum threshold is three.
 
     Returns:
         A new sorted list containing all elements of ``src``.
+
     """
 
     def median_of_three_partition(src: list[T], left: int, right: int) -> T:
-        """Implementation of the median-of-three sort.
+        """Implement the median-of-three partition.
+
         The pivot is placed at position `right-1`.
         After partitioning the array, it is the caller's responsibility to return this pivot to its correct position.
 
@@ -120,6 +123,7 @@ def quick_sort2[T: SupportsLT](src: Sequence[T], max_partition_len: int = 10) ->
 
         Returns:
             T: The pivot
+
         """
         # left, mid, right の3箇所をソート
         mid = left + (right - left) // 2
@@ -150,6 +154,7 @@ def quick_sort2[T: SupportsLT](src: Sequence[T], max_partition_len: int = 10) ->
 
         Returns:
             The final index of the pivot after partitioning.
+
         """
         # --- 三値の中央値の選択と配置 ---
         pivot = median_of_three_partition(src, left, right)
@@ -160,10 +165,10 @@ def quick_sort2[T: SupportsLT](src: Sequence[T], max_partition_len: int = 10) ->
 
         # --- 分割 ---
         while True:
-            # rslt[left] が pivot_val 以下のため、pl は必ず止まる（番兵）
+            # right - 1 に置いたピボットが pl の番兵になる。
             while src[pl] < pivot:
                 pl += 1
-            # rslt[right] が pivot_val 以上のため、pr は必ず止まる（番兵）
+            # src[left] はピボット以下なので pr は必ず止まる。
             while pivot < src[pr]:
                 pr -= 1
 
@@ -176,18 +181,20 @@ def quick_sort2[T: SupportsLT](src: Sequence[T], max_partition_len: int = 10) ->
             pr -= 1
         return pl
 
+    # 三点からピボットを選べない短い区間は常に挿入ソートで処理する。
+    max_partition_len = max(3, max_partition_len)
     rslt = list(src)
     stack = [(0, len(rslt) - 1)]
     while stack:
         left, right = stack.pop()
 
-        if left - right + 1 < max_partition_len:
+        if right - left + 1 < max_partition_len:
             shuttle_sort(rslt, left, right, is_inplace=True)
             continue
 
         pivot = partition(rslt, left, right)
         # 分割後の範囲をスタックへ
-        # デカい方の方が先に処理されるように、スタックへ入れる順番を工夫
+        # 小さい区間を先に処理するため、大きい区間から積む。
         if (pivot - left) > (right - pivot):
             stack.append((left, pivot - 1))
             stack.append((pivot + 1, right))
@@ -196,24 +203,3 @@ def quick_sort2[T: SupportsLT](src: Sequence[T], max_partition_len: int = 10) ->
             stack.append((left, pivot - 1))
 
     return rslt
-
-
-# ==Unit Test==
-
-
-class TestQuickSort(unittest.TestCase):
-    """Tests for quick_sort and quick_sort2."""
-
-    def test_quick_sort(self) -> None:
-        """Verify quick_sort produces a correctly sorted result."""
-        src = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
-        self.assertEqual(quick_sort(src), sorted(src))
-
-    def test_quick_sort2(self) -> None:
-        """Verify quick_sort2 produces a correctly sorted result."""
-        src = random.sample(range(100), 30)
-        self.assertEqual(quick_sort2(src), sorted(src))
-
-
-if __name__ == "__main__":
-    unittest.main()

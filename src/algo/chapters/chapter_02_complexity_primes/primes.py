@@ -4,13 +4,14 @@ import cProfile
 
 
 def sieve(limit: int) -> list[bool]:
-    """Returns a boolean sieve marking prime indices up to but not including limit.
+    """Return a boolean sieve marking prime indices up to but not including limit.
 
     Args:
         limit (int): The exclusive upper bound for the sieve.
 
     Returns:
         list[bool]: A list where index i is True if i is prime, False otherwise.
+
     """
     primes = [True] * limit
     if limit > 0:

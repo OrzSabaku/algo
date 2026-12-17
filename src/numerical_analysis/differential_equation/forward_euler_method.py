@@ -1,14 +1,13 @@
 """Forward Euler method for solving ordinary differential equations (ODEs)."""
 
-from collections.abc import Generator
-from typing import Callable, TypeAlias
+from collections.abc import Callable, Generator
 
-Fn: TypeAlias = Callable[[float, float], float]
+type Fn = Callable[[float, float], float]
 
 
 def generate_solver(
     fn: Fn, t: float, y: float, t_max: float, h: float = 0.1
-) -> Generator[tuple[float, float], None, None]:
+) -> Generator[tuple[float, float]]:
     """Generate forward Euler solution pairs (t, y) for dy/dt = fn(t, y) from t to t_max."""
     while t < t_max:
         gradient = fn(t, y)
@@ -17,7 +16,8 @@ def generate_solver(
         yield t, y
 
 
-def main():
+def main() -> None:
+    """Print a sample forward Euler solution."""
     print("y(t)の関数値")
     for t, y in generate_solver(lambda _, y: -y, 0, 1, 1):
         print(f"{t:3f}, {y:3f}")
