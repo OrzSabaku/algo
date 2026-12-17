@@ -23,6 +23,8 @@ select = ["E", "F", "I", "PL"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--tb=short"
+strict = true
+filterwarnings = ["error"]
 
 [tool.coverage.run]
 source = ["src"]
@@ -43,7 +45,7 @@ extraPaths = ["src"]
 dev = [
   "pre-commit>=4.3.0",
   "pyright>=1.1",
-  "pytest>=8.3.5",
+  "pytest>=9.0",
   "pytest-cov>=6.1.0",
   "ruff>=0.15.4",
 ]
