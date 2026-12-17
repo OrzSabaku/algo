@@ -1,7 +1,5 @@
-"""Quicksort implementations and tests."""
+"""Quicksort implementations."""
 
-import random
-import unittest
 from typing import Sequence
 
 from algo.chapters.chapter_06_sorting.sort import shuttle_sort
@@ -196,24 +194,3 @@ def quick_sort2[T: SupportsLT](src: Sequence[T], max_partition_len: int = 10) ->
             stack.append((left, pivot - 1))
 
     return rslt
-
-
-# ==Unit Test==
-
-
-class TestQuickSort(unittest.TestCase):
-    """Tests for quick_sort and quick_sort2."""
-
-    def test_quick_sort(self) -> None:
-        """Verify quick_sort produces a correctly sorted result."""
-        src = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
-        self.assertEqual(quick_sort(src), sorted(src))
-
-    def test_quick_sort2(self) -> None:
-        """Verify quick_sort2 produces a correctly sorted result."""
-        src = random.sample(range(100), 30)
-        self.assertEqual(quick_sort2(src), sorted(src))
-
-
-if __name__ == "__main__":
-    unittest.main()
