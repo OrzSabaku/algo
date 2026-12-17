@@ -2,14 +2,11 @@
 
 import random
 from collections import deque
-from typing import Iterator
+from collections.abc import Iterator
 
 
 class FixedStack[T]:
-    """Fixed Stack
-
-    Implementation using delegation of deque
-    """
+    """Fixed-capacity stack implemented using a deque."""
 
     def __init__(self, capacity: int = 256) -> None:
         """Initialize a stack with the given maximum ``capacity``."""
@@ -53,6 +50,7 @@ class FixedStack[T]:
 
         Raises:
             IndexError: If the stack is empty.
+
         """
         return self.__stack.pop()
 

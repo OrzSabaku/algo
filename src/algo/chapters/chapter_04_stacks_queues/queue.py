@@ -1,6 +1,7 @@
-"""Fixed-length queue implementation"""
+"""Fixed-length queue implementation."""
 
-from typing import Iterator, cast
+from collections.abc import Iterator
+from typing import cast
 
 _EMPTY_SLOT = object()
 
@@ -24,6 +25,7 @@ class FixedQueue[T]:
         """Raised when the internal ring-buffer state becomes inconsistent."""
 
         def __init__(self, front: int, rear: int, size: int) -> None:
+            """Record the broken queue state."""
             self.front = front
             self.rear = rear
             self.size = size
@@ -64,10 +66,7 @@ class FixedQueue[T]:
 
     def __contains__(self, item: T) -> bool:
         """Return ``True`` if ``item`` exists in the queue."""
-        for index in self._iter_active_indices():
-            if self._queue[index] == item:
-                return True
-        return False
+        return any(self._queue[index] == item for index in self._iter_active_indices())
 
     def is_empty(self) -> bool:
         """Return ``True`` when the queue has no elements."""
@@ -82,6 +81,7 @@ class FixedQueue[T]:
 
         Raises:
             FullError: If the queue is full.
+
         """
         if self.is_full():
             raise self.FullError(f"Failed to enqueue {value} because the queue is full.")
@@ -103,6 +103,7 @@ class FixedQueue[T]:
         Raises:
             EmptyError: If the queue is empty.
             InvariantBrokenError: If internal queue state is inconsistent.
+
         """
         if self.is_empty():
             raise self.EmptyError("Failed to dequeue because the queue is empty.")
@@ -117,7 +118,7 @@ class FixedQueue[T]:
             self._front = 0
 
         self._size -= 1
-        return cast(T, value)
+        return cast("T", value)
 
     def peek(self) -> T:
         """Return the front element without removing it.
@@ -125,6 +126,7 @@ class FixedQueue[T]:
         Raises:
             EmptyError: If the queue is empty.
             InvariantBrokenError: If internal queue state is inconsistent.
+
         """
         if self.is_empty():
             raise self.EmptyError("Failed to peek because the queue is empty.")
@@ -133,7 +135,7 @@ class FixedQueue[T]:
         if value is _EMPTY_SLOT:
             raise self.InvariantBrokenError(self._front, self._rear, self._size)
 
-        return cast(T, value)
+        return cast("T", value)
 
     def find(self, value: T) -> int | None:
         """Return the internal physical index of ``value`` or ``None``."""
@@ -163,4 +165,4 @@ class FixedQueue[T]:
         if any(v is _EMPTY_SLOT for v in result):
             raise self.InvariantBrokenError(self._front, self._rear, self._size)
 
-        return [cast(T, v) for v in result]
+        return [cast("T", v) for v in result]

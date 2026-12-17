@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Callable, cast
+from collections.abc import Callable
+from typing import cast
 
 
 class FixedStack[T]:
@@ -11,6 +12,7 @@ class FixedStack[T]:
     Raises:
         Empty: On pop/peek from an empty stack.
         Full: On push to a full stack.
+
     """
 
     class Empty(Exception):
@@ -21,7 +23,6 @@ class FixedStack[T]:
 
     def __init__(self, capacity: int = 256) -> None:
         """Initialize an empty fixed stack with a positive capacity."""
-
         if capacity <= 0:
             raise ValueError("Capacity must be at least 1.")
 
@@ -31,17 +32,14 @@ class FixedStack[T]:
 
     def __len__(self) -> int:
         """Return the number of elements currently in the stack."""
-
         return self.pointer
 
     def is_empty(self) -> bool:
         """Return whether the stack contains no elements."""
-
         return self.pointer == 0
 
     def is_full(self) -> bool:
         """Return whether the stack has reached its capacity."""
-
         return self.pointer == self.capacity
 
     def push(self, value: T) -> None:
@@ -49,8 +47,8 @@ class FixedStack[T]:
 
         Raises:
             Full: If the stack is already full.
-        """
 
+        """
         if self.is_full():
             raise FixedStack.Full
 
@@ -62,38 +60,36 @@ class FixedStack[T]:
 
         Raises:
             Empty: If the stack is empty.
-        """
 
+        """
         if self.is_empty():
             raise FixedStack.Empty
 
         self.pointer -= 1
         value = self.stack[self.pointer]
         self.stack[self.pointer] = None
-        return cast(T, value)
+        return cast("T", value)
 
     def peek(self) -> T:
         """Return the latest value without removing it.
 
         Raises:
             Empty: If the stack is empty.
-        """
 
+        """
         if self.is_empty():
             raise FixedStack.Empty
 
         value = self.stack[self.pointer - 1]
-        return cast(T, value)
+        return cast("T", value)
 
     def clear(self) -> None:
         """Remove all elements from the stack."""
-
         self.stack = [None] * self.capacity
         self.pointer = 0
 
     def find(self, value: T) -> int | None:
         """Return storage index of value, or None when not found."""
-
         for i in range(self.pointer - 1, -1, -1):
             if self.stack[i] == value:
                 return i
@@ -101,17 +97,14 @@ class FixedStack[T]:
 
     def count(self, value: T) -> int:
         """Count how many times value appears in the stack."""
-
         return self.stack[: self.pointer].count(value)
 
     def __contains__(self, value: object) -> bool:
         """Return whether value exists in the stack."""
-
         return value in self.stack[: self.pointer]
 
     def dump(self) -> None:
         """Print all values from bottom to top."""
-
         print(self.stack[: self.pointer])
 
 
@@ -120,7 +113,6 @@ type Action = Callable[[FixedStack[int]], None]
 
 def _demo() -> None:
     """Run a simple menu demo and show exception handling behavior."""
-
     print("=== FixedStack メニュー式テスト ===")
 
     while True:
@@ -158,7 +150,6 @@ def _demo() -> None:
 
 def _handle_push(stack: FixedStack[int]) -> None:
     """Handle one push operation from user input."""
-
     try:
         value = int(input("pushする整数: "))
         stack.push(value)
@@ -171,7 +162,6 @@ def _handle_push(stack: FixedStack[int]) -> None:
 
 def _handle_pop(stack: FixedStack[int]) -> None:
     """Handle one pop operation and display result."""
-
     try:
         popped = stack.pop()
         print(f"popしました: {popped}")
@@ -181,7 +171,6 @@ def _handle_pop(stack: FixedStack[int]) -> None:
 
 def _handle_peek(stack: FixedStack[int]) -> None:
     """Handle one peek operation and display result."""
-
     try:
         top = stack.peek()
         print(f"先頭の値: {top}")
@@ -191,7 +180,6 @@ def _handle_peek(stack: FixedStack[int]) -> None:
 
 def _handle_dump(stack: FixedStack[int]) -> None:
     """Handle one dump operation."""
-
     stack.dump()
 
 
