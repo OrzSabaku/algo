@@ -1,6 +1,4 @@
-"""
-List all possible queen arrangements such that no two queens share a row, column, or diagonal.
-"""
+"""List all possible queen arrangements such that no two queens share a row, column, or diagonal."""
 
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
@@ -26,6 +24,7 @@ class PlacementState:
             ``column + row``.
         occupied_negative_diagonals: Occupancy for diagonals with constant
             ``column - row`` (offset to keep indices non-negative).
+
     """
 
     board_size: int
@@ -51,6 +50,7 @@ class PlacementState:
 
         Returns:
             int: Index in ``occupied_positive_diagonals``.
+
         """
         return column_index + row_index
 
@@ -63,6 +63,7 @@ class PlacementState:
 
         Returns:
             int: Index in ``occupied_negative_diagonals``.
+
         """
         return column_index - row_index + self.board_size - 1
 
@@ -75,6 +76,7 @@ class PlacementState:
 
         Returns:
             bool: ``True`` if row and both diagonals are currently free.
+
         """
         positive_diagonal_index = self.positive_diagonal_index(column_index, row_index)
         negative_diagonal_index = self.negative_diagonal_index(column_index, row_index)
@@ -90,6 +92,7 @@ class PlacementState:
         Args:
             column_index: Zero-based column index.
             row_index: Zero-based row index.
+
         """
         positive_diagonal_index = self.positive_diagonal_index(column_index, row_index)
         negative_diagonal_index = self.negative_diagonal_index(column_index, row_index)
@@ -104,6 +107,7 @@ class PlacementState:
         Args:
             column_index: Zero-based column index.
             row_index: Zero-based row index.
+
         """
         positive_diagonal_index = self.positive_diagonal_index(column_index, row_index)
         negative_diagonal_index = self.negative_diagonal_index(column_index, row_index)
@@ -125,6 +129,7 @@ class EightQueenSolver:  # pylint: disable=too-few-public-methods
 
         Args:
             board_size: Number of rows/columns on the board.
+
         """
         self.board_size = board_size
 
@@ -134,6 +139,7 @@ class EightQueenSolver:  # pylint: disable=too-few-public-methods
         Yields:
             list[int]: A solution where each element is the row index of the
                 queen for the corresponding column.
+
         """
         placement_state = PlacementState(self.board_size)
         yield from self._search(column_index=0, placement_state=placement_state)
@@ -151,6 +157,7 @@ class EightQueenSolver:  # pylint: disable=too-few-public-methods
 
         Yields:
             list[int]: A complete valid placement.
+
         """
         for row_index in range(self.board_size):
             if placement_state.can_place(column_index, row_index):
@@ -173,6 +180,7 @@ class SolutionRenderer(Protocol):  # pylint: disable=too-few-public-methods
 
         Returns:
             str: Rendered board or equivalent textual representation.
+
         """
         raise NotImplementedError
 
@@ -192,6 +200,7 @@ class QueenBoardRenderer:  # pylint: disable=too-few-public-methods
             board_size: Number of rows/columns on the board.
             queen_symbol: Symbol used for a queen cell.
             empty_symbol: Symbol used for an empty cell.
+
         """
         self.board_size = board_size
         self.queen_symbol = queen_symbol
@@ -205,6 +214,7 @@ class QueenBoardRenderer:  # pylint: disable=too-few-public-methods
 
         Returns:
             str: Multi-line text board.
+
         """
         rows: list[str] = []
         for row_index in range(self.board_size):
@@ -224,6 +234,7 @@ class SolutionPrinter:  # pylint: disable=too-few-public-methods
 
         Args:
             renderer: Component used to convert each solution to text.
+
         """
         self.renderer = renderer
 
@@ -240,11 +251,13 @@ class SolutionPrinter:  # pylint: disable=too-few-public-methods
 
         Returns:
             int: Number of solutions actually printed.
+
         """
         if max_solutions < 0:
             raise ValueError("max_solutions must be >= 0")
         printed_count = 0
-        for printed_count, solution in enumerate(islice(solutions, max_solutions), start=1):
+        for solution in islice(solutions, max_solutions):
+            printed_count += 1
             print(self.renderer.render(solution))
             print()
         return printed_count
