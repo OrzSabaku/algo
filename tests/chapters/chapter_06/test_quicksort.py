@@ -1,7 +1,9 @@
 """Tests for quicksort (migrated from source)."""
 
 import random
+from unittest.mock import patch
 
+from algo.chapters.chapter_06_sorting.nlogn import quicksort
 from algo.chapters.chapter_06_sorting.nlogn.quicksort import quick_sort, quick_sort2
 
 
@@ -16,6 +18,22 @@ def test_quick_sort2_basic() -> None:
     random.seed(0)
     src = random.sample(range(100), 30)
     assert quick_sort2(src) == sorted(src)
+
+
+def test_quick_sort2_partition_threshold() -> None:
+    """Only use insertion sort below the threshold, even for duplicate keys."""
+    src = [5, 1, 3, 3, 2, 4]
+    with patch.object(quicksort, "shuttle_sort", wraps=quicksort.shuttle_sort) as insertion:
+        assert quick_sort2(src, max_partition_len=6) == sorted(src)
+    assert insertion.called
+    for call in insertion.call_args_list:
+        _, left, right = call.args
+        assert right - left + 1 < 6
+
+
+def test_quick_sort2_short_partitions() -> None:
+    """Two elements cannot supply three pivot candidates."""
+    assert quick_sort2([2, 1], max_partition_len=2) == [1, 2]
 
 
 def test_quick_sort_empty() -> None:
