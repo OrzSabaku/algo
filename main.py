@@ -1,8 +1,8 @@
-"""Code testing"""
+"""Code testing."""
 
 
 def main() -> None:
-    """entry point"""
+    """Entry point."""
     print("Hello from algo!")
 
 
