@@ -19,13 +19,13 @@ def test_divisors_1() -> None:
 
 
 def test_divisors_prime() -> None:
-    """divisors of a prime returns [(1, prime)]."""
+    """Divisors of a prime returns [(1, prime)]."""
     assert divisors(7) == [(1, 7)]
 
 
 def test_divisors_nonpositive_raises() -> None:
     """Non-positive area raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"Area must be a positive integer\."):
         divisors(0)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"Area must be a positive integer\."):
         divisors(-1)

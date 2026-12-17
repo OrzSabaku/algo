@@ -18,7 +18,7 @@ def test_three_disks_move_count() -> None:
 
 
 def test_n_disks_move_count() -> None:
-    """n disks require exactly 2^n - 1 moves."""
+    """N disks require exactly 2^n - 1 moves."""
     for n in range(2, 8):
         result = move(n, 1, 3)
         assert len(result) == 2**n - 1
@@ -28,32 +28,35 @@ def test_two_disks_sequence() -> None:
     """2-disk Hanoi from axis 1 to 3 follows correct move sequence."""
     result = move(2, 1, 3)
     # disk 1: 1->2, disk 2: 1->3, disk 1: 2->3
-    assert result[0]["src"] == 1 and result[0]["dst"] == 2
-    assert result[1]["src"] == 1 and result[1]["dst"] == 3
-    assert result[2]["src"] == 2 and result[2]["dst"] == 3
+    assert result[0]["src"] == 1
+    assert result[0]["dst"] == 2
+    assert result[1]["src"] == 1
+    assert result[1]["dst"] == 3
+    assert result[2]["src"] == 2
+    assert result[2]["dst"] == 3
 
 
 def test_disk_count_one_raises() -> None:
     """disk_count=1 raises ValueError as minimum is 2."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"disk_count must be at least 2\."):
         move(1, 1, 3)
 
 
 def test_disk_count_zero_raises() -> None:
     """disk_count=0 raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"disk_count must be at least 2\."):
         move(0, 1, 3)
 
 
 def test_same_axis_raises() -> None:
-    """src and dst being the same axis raises ValueError."""
-    with pytest.raises(ValueError):
+    """Src and dst being the same axis raises ValueError."""
+    with pytest.raises(ValueError, match="src_axis and dst_axis must be different"):
         move(3, 1, 1)
 
 
 def test_invalid_axis_raises() -> None:
     """Axis values outside {1,2,3} raise ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="src_axis and dst_axis must be different"):
         move(3, 0, 3)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="src_axis and dst_axis must be different"):
         move(3, 1, 4)

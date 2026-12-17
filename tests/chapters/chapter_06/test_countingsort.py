@@ -23,7 +23,7 @@ def test_counting_sort_single() -> None:
 
 def test_counting_sort_negative_raises() -> None:
     """counting_sort raises ValueError for negative elements."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"counting sort requires non-negative integers\."):
         counting_sort([-1, 2, 3])
 
 
