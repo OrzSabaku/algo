@@ -1,3 +1,5 @@
+"""Simulate a simple pendulum with RK4 and plot the result."""
+
 # pyright: reportUnknownMemberType=false
 
 # 単振り子の方程式を考えてみる．
@@ -16,13 +18,12 @@
 # これで，各々の微分方程式を解く．
 
 import math
-from collections.abc import Generator
+from collections.abc import Callable, Generator
 from pathlib import Path
-from typing import Callable
 
-import matplotlib
+import matplotlib as mpl
 
-matplotlib.use("Agg")
+mpl.use("Agg")
 import matplotlib.pyplot as plt
 
 SIMULATION_DT = 0.01
@@ -30,13 +31,11 @@ SIMULATION_DT = 0.01
 
 def derivatives(theta: float, omega: float, g: float, length: float) -> tuple[float, float]:
     """Return the time derivatives for the pendulum state."""
-
     return omega, -(g / length) * math.sin(theta)
 
 
 def analytical_theta(time: float, theta0: float, g: float, length: float) -> float:
     """Return the analytical solution of the linearized pendulum equation."""
-
     return theta0 * math.cos(math.sqrt(g / length) * time)
 
 
@@ -47,9 +46,8 @@ def pendulum_states(  # noqa: PLR0913
     g: float,
     length: float,
     end_time: float,
-) -> Generator[tuple[float, float, float], None, None]:
+) -> Generator[tuple[float, float, float]]:
     """Yield pendulum states computed with RK4."""
-
     time = 0.0
 
     while time < end_time:
@@ -79,9 +77,8 @@ def pendulum_states(  # noqa: PLR0913
         yield time, theta, omega
 
 
-def main():
+def main() -> None:
     """Simulate a simple pendulum with RK4."""
-
     theta0 = math.radians(60.0)
     omega = 0.0
     g = 9.8
@@ -91,7 +88,7 @@ def main():
     numerical_thetas = [theta0]
     analytical_thetas = [analytical_theta(0.0, theta0, g, length)]
 
-    for time, theta, omega in pendulum_states(derivatives, theta0, omega, g, length, end_time):
+    for time, theta, _omega in pendulum_states(derivatives, theta0, omega, g, length, end_time):
         times.append(time)
         numerical_thetas.append(theta)
         analytical_thetas.append(analytical_theta(time, theta0, g, length))
@@ -102,7 +99,7 @@ def main():
     plt.xlabel("time")
     plt.ylabel("theta")
     plt.title("Simple pendulum: numerical vs analytical")
-    plt.grid(True, alpha=0.3)
+    plt.grid(visible=True, alpha=0.3)
     plt.legend()
 
     output_path = Path("notes/numerical/differential_equation/simple_pendulum.png")
