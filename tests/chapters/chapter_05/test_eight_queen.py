@@ -46,7 +46,7 @@ def test_solutions_no_diagonal_conflicts() -> None:
 
 
 def test_placement_state_round_trip() -> None:
-    """place then remove leaves state unchanged."""
+    """Place then remove leaves state unchanged."""
     state = PlacementState(8)
     before_rows = state.occupied_rows.copy()
     state.place(0, 0)
