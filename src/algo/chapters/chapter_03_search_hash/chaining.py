@@ -36,7 +36,7 @@ from collections.abc import Hashable
 class Node[K: Hashable, V]:  # pylint: disable=too-few-public-methods
     """Single node used in each hash bucket chain."""
 
-    __slots__ = ("_key", "_value", "_next")
+    __slots__ = ("_key", "_next", "_value")
     # クラス属性。Pythonではクラス変数をクラス属性というらしい。
     # この`__slots__`はこのクラスに持たせる属性を固定する役割を持つ。
     # これを指定しない場合インスタンス変数は内部的に`dict`で管理される。
@@ -47,7 +47,6 @@ class Node[K: Hashable, V]:  # pylint: disable=too-few-public-methods
 
     def __init__(self, key: K, value: V, next_node: Node[K, V] | None = None) -> None:
         """Initialize a node with key, value, and next-node reference."""
-
         self._key = key
         self._value = value
         self._next = next_node
@@ -59,31 +58,26 @@ class Node[K: Hashable, V]:  # pylint: disable=too-few-public-methods
     @property
     def key(self) -> K:
         """Return the node key (read-only)."""
-
         return self._key
 
     @property
     def value(self) -> V:
         """Return the node value."""
-
         return self._value
 
     @value.setter
     def value(self, new_value: V) -> None:
         """Update the node value."""
-
         self._value = new_value
 
     @property
     def next(self) -> Node[K, V] | None:
         """Return the next node in the chain."""
-
         return self._next
 
     @next.setter
     def next(self, next_node: Node[K, V] | None) -> None:
         """Set the next node in the chain."""
-
         self._next = next_node
 
 
@@ -92,7 +86,6 @@ class ChainedHash[K: Hashable, V]:
 
     def __init__(self, capacity: int) -> None:
         """Create a hash table with the specified bucket capacity."""
-
         if capacity <= 0:
             raise ValueError("The capacity cannot be set to less than one.")
 
@@ -101,7 +94,6 @@ class ChainedHash[K: Hashable, V]:
 
     def _hash_value(self, key: K) -> int:
         """Compute the bucket index for a hashable key."""
-
         # 組み込み関数`hash()`は`key`がさすオブジェクト、その特殊メソッドである
         # `__hash__`を呼び出すラッパーである。
         # `key`がHashableであることは保証されているため
@@ -119,7 +111,6 @@ class ChainedHash[K: Hashable, V]:
 
     def search(self, key: K) -> V | None:
         """Find and return the value associated with key, or None."""
-
         hash_index = self._hash_value(key)
         current_node = self.buckets[hash_index]
 
@@ -133,7 +124,6 @@ class ChainedHash[K: Hashable, V]:
 
     def add(self, key: K, val: V) -> bool:
         """Insert a new key-value pair; return False if key already exists."""
-
         hash_index = self._hash_value(key)
         current_node = self.buckets[hash_index]
 
@@ -149,7 +139,6 @@ class ChainedHash[K: Hashable, V]:
 
     def remove(self, key: K) -> bool:
         """Remove key from the table and return whether removal succeeded."""
-
         hash_index = self._hash_value(key)
         current_node = self.buckets[hash_index]
         previous_node = None
@@ -173,7 +162,6 @@ class ChainedHash[K: Hashable, V]:
 
     def dump(self) -> None:
         """Print the current table state bucket by bucket."""
-
         for i in range(self.capacity):
             current_node = self.buckets[i]
             print(f"{i:3}", end="")

@@ -1,4 +1,4 @@
-"""Implementation a memoization"""
+"""Implement a memoized recursion example."""
 
 _MEMO_SIZE = 128
 

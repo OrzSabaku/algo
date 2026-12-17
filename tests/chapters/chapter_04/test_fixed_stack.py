@@ -6,7 +6,7 @@ from algo.chapters.chapter_04_stacks_queues.fixed_stack import FixedStack
 
 
 def test_push_pop() -> None:
-    """push and pop return elements in LIFO order."""
+    """Push and pop return elements in LIFO order."""
     s: FixedStack[int] = FixedStack(5)
     s.push(1)
     s.push(2)
@@ -17,7 +17,7 @@ def test_push_pop() -> None:
 
 
 def test_peek() -> None:
-    """peek returns top without removing it."""
+    """Peek returns top without removing it."""
     s: FixedStack[int] = FixedStack(5)
     s.push(42)
     assert s.peek() == 42
@@ -25,21 +25,21 @@ def test_peek() -> None:
 
 
 def test_pop_empty_raises() -> None:
-    """pop on empty stack raises FixedStack.Empty."""
+    """Pop on empty stack raises FixedStack.Empty."""
     s: FixedStack[int] = FixedStack(5)
     with pytest.raises(FixedStack.Empty):
         s.pop()
 
 
 def test_peek_empty_raises() -> None:
-    """peek on empty stack raises FixedStack.Empty."""
+    """Peek on empty stack raises FixedStack.Empty."""
     s: FixedStack[int] = FixedStack(5)
     with pytest.raises(FixedStack.Empty):
         s.peek()
 
 
 def test_push_full_raises() -> None:
-    """push beyond capacity raises FixedStack.Full."""
+    """Push beyond capacity raises FixedStack.Full."""
     s: FixedStack[int] = FixedStack(2)
     s.push(1)
     s.push(2)
@@ -49,7 +49,7 @@ def test_push_full_raises() -> None:
 
 def test_zero_capacity_raises() -> None:
     """Capacity 0 raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"Capacity must be at least 1\."):
         FixedStack[int](0)
 
 
@@ -77,7 +77,7 @@ def test_is_empty_and_full() -> None:
 
 
 def test_find() -> None:
-    """find returns the storage index or None."""
+    """Find returns the storage index or None."""
     s: FixedStack[int] = FixedStack(5)
     s.push(10)
     s.push(20)
@@ -87,7 +87,7 @@ def test_find() -> None:
 
 
 def test_count() -> None:
-    """count returns number of occurrences."""
+    """Count returns number of occurrences."""
     s: FixedStack[int] = FixedStack(5)
     s.push(1)
     s.push(2)
@@ -106,7 +106,7 @@ def test_contains() -> None:
 
 
 def test_clear() -> None:
-    """clear empties the stack."""
+    """Clear empties the stack."""
     s: FixedStack[int] = FixedStack(5)
     s.push(1)
     s.push(2)

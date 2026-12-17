@@ -3,13 +3,13 @@
 import bisect
 import math
 import random
-from typing import MutableSequence, Sequence
+from collections.abc import MutableSequence, Sequence
 
 from algo.chapters.core.supports_less_than import SupportsLT
 
 
 def bubble_sort[T: SupportsLT](src: Sequence[T]) -> list[T]:
-    """Sorting using the straight exchange sort"""
+    """Sort using the straight exchange sort."""
     rslt = list(src)
     for i in range(len(rslt)):
         for j in range(len(rslt) - i - 1):
@@ -98,7 +98,7 @@ def shuttle_sort[T: SupportsLT](
     src: MutableSequence[T],
     left: int = 0,
     right: int | None = None,
-    is_inplace: bool = False,
+    is_inplace: bool = False,  # noqa: FBT001, FBT002 - preserve positional calls
 ) -> MutableSequence[T]:
     """Sorting using the straight insertion sort."""
     rslt = src if is_inplace else list(src)

@@ -18,6 +18,7 @@ class Node[KEY: Hashable, VALUE]:
         key_init (`KEY`): Hash key. Becomes read-only. It's available to access by `key`.
         value (`VALUE`): Node value.
         next_node (`Node[KEY, VALUE] | None`): Link to the next node.
+
     """
 
     key_init: InitVar[KEY]
@@ -26,6 +27,7 @@ class Node[KEY: Hashable, VALUE]:
     next_node: Node[KEY, VALUE] | None = None
 
     def __post_init__(self, key_init: KEY) -> None:
+        """Store the initial key as the read-only key value."""
         self._key = key_init
 
     @property

@@ -3,18 +3,13 @@
 
 def triangle_rows(n: int) -> list[str]:
     """Return the four triangle patterns as a list of lines."""
-    lines: list[str] = []
-    for i in range(1, n + 1):
-        lines.append("*" * i)
+    lines: list[str] = ["*" * i for i in range(1, n + 1)]
     lines.append("")
-    for i in range(1, n + 1):
-        lines.append(" " * (n - i) + "*" * i)
+    lines.extend(" " * (n - i) + "*" * i for i in range(1, n + 1))
     lines.append("")
-    for i in range(n, 0, -1):
-        lines.append("*" * i)
+    lines.extend("*" * i for i in range(n, 0, -1))
     lines.append("")
-    for i in range(n, 0, -1):
-        lines.append(" " * (i - 1) + "*" * (n - i + 1))
+    lines.extend(" " * (i - 1) + "*" * (n - i + 1) for i in range(n, 0, -1))
     return lines
 
 

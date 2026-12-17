@@ -6,7 +6,7 @@ from algo.chapters.chapter_04_stacks_queues.fixed_stack_by_deque import FixedSta
 
 
 def test_push_pop() -> None:
-    """push and pop return elements in LIFO order."""
+    """Push and pop return elements in LIFO order."""
     s: FixedStack[int] = FixedStack(5)
     s.push(1)
     s.push(2)
@@ -17,24 +17,24 @@ def test_push_pop() -> None:
 
 
 def test_pop_empty_raises() -> None:
-    """pop on empty deque-backed stack raises IndexError."""
+    """Pop on empty deque-backed stack raises IndexError."""
     s: FixedStack[int] = FixedStack(5)
     with pytest.raises(IndexError):
         s.pop()
 
 
 def test_push_full_raises() -> None:
-    """push beyond capacity raises ValueError."""
+    """Push beyond capacity raises ValueError."""
     s: FixedStack[int] = FixedStack(2)
     s.push(1)
     s.push(2)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Stack is full"):
         s.push(3)
 
 
 def test_zero_capacity_raises() -> None:
     """Capacity 0 raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"Capacity must be at least 1\."):
         FixedStack[int](0)
 
 
@@ -55,7 +55,7 @@ def test_contains() -> None:
 
 
 def test_find() -> None:
-    """find returns internal index or None."""
+    """Find returns internal index or None."""
     s: FixedStack[int] = FixedStack(5)
     s.push(10)
     s.push(20)

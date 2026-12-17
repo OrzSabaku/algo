@@ -17,7 +17,7 @@ def test_enqueue_dequeue_fifo() -> None:
 
 
 def test_peek() -> None:
-    """peek returns front element without removing it."""
+    """Peek returns front element without removing it."""
     q: FixedQueue[int] = FixedQueue(5)
     q.enqueue(42)
     assert q.peek() == 42
@@ -25,21 +25,21 @@ def test_peek() -> None:
 
 
 def test_dequeue_empty_raises() -> None:
-    """dequeue on empty queue raises EmptyError."""
+    """Dequeue on empty queue raises EmptyError."""
     q: FixedQueue[int] = FixedQueue(5)
     with pytest.raises(FixedQueue.EmptyError):
         q.dequeue()
 
 
 def test_peek_empty_raises() -> None:
-    """peek on empty queue raises EmptyError."""
+    """Peek on empty queue raises EmptyError."""
     q: FixedQueue[int] = FixedQueue(5)
     with pytest.raises(FixedQueue.EmptyError):
         q.peek()
 
 
 def test_enqueue_full_raises() -> None:
-    """enqueue on full queue raises FullError."""
+    """Enqueue on full queue raises FullError."""
     q: FixedQueue[int] = FixedQueue(2)
     q.enqueue(1)
     q.enqueue(2)
@@ -49,7 +49,7 @@ def test_enqueue_full_raises() -> None:
 
 def test_zero_capacity_raises() -> None:
     """Capacity 0 raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"Capacity must be at least 1\."):
         FixedQueue[int](0)
 
 
@@ -88,7 +88,7 @@ def test_is_empty_and_full() -> None:
 
 
 def test_find() -> None:
-    """find returns physical index of value or None."""
+    """Find returns physical index of value or None."""
     q: FixedQueue[int] = FixedQueue(5)
     q.enqueue(10)
     q.enqueue(20)
@@ -97,7 +97,7 @@ def test_find() -> None:
 
 
 def test_count() -> None:
-    """count returns occurrence count."""
+    """Count returns occurrence count."""
     q: FixedQueue[int] = FixedQueue(5)
     q.enqueue(1)
     q.enqueue(2)
@@ -115,7 +115,7 @@ def test_contains() -> None:
 
 
 def test_elements() -> None:
-    """elements property returns list in FIFO order."""
+    """Elements property returns list in FIFO order."""
     q: FixedQueue[int] = FixedQueue(5)
     q.enqueue(10)
     q.enqueue(20)
@@ -124,7 +124,7 @@ def test_elements() -> None:
 
 
 def test_clear() -> None:
-    """clear empties the queue."""
+    """Clear empties the queue."""
     q: FixedQueue[int] = FixedQueue(5)
     q.enqueue(1)
     q.enqueue(2)

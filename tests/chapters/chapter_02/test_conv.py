@@ -33,13 +33,13 @@ def test_decimal() -> None:
 
 def test_invalid_radix_low() -> None:
     """Radix below 2 raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="radix must be between 2 and"):
         convert_base(10, 1)
 
 
 def test_invalid_radix_high() -> None:
     """Radix above 36 raises ValueError."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="radix must be between 2 and"):
         convert_base(10, 37)
 
 

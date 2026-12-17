@@ -23,6 +23,6 @@ def test_zero_asterisks() -> None:
 
 
 def test_invalid_words_raises() -> None:
-    """words <= 0 raises ValueError."""
-    with pytest.raises(ValueError):
+    """Words <= 0 raises ValueError."""
+    with pytest.raises(ValueError, match=r"Number of asterisks per line must be greater than 0\."):
         asterisk_lines(5, 0)

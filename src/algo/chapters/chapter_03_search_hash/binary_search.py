@@ -2,11 +2,9 @@
 
 import cProfile
 import random
-from typing import Sequence, TypeVar
+from collections.abc import Sequence
 
 from algo.chapters.core.supports_less_than import SupportsLT
-
-T = TypeVar("T", bound=SupportsLT)
 
 # 二分探索を実装する場合、不等号を実装している型のみが対象になる。
 # したがって引数は、不等号を実装している型に縛る。
@@ -16,7 +14,7 @@ T = TypeVar("T", bound=SupportsLT)
 # 一般に、型の縛り方は第一に「厳密」第二に「自由」である。
 
 
-def binary_search(seq: Sequence[T], key: T) -> int | None:
+def binary_search[T: SupportsLT](seq: Sequence[T], key: T) -> int | None:
     """Return the index of key in a sorted sequence using binary search."""
     left, right = 0, len(seq) - 1
     while left <= right:
