@@ -1,4 +1,8 @@
-def main():
+"""Test implementation of building border."""
+
+
+def main() -> None:
+    """Entrypoint of experiment of building border."""
     string = "ABABABC"
 
     for i in range(len(string) + 1):
