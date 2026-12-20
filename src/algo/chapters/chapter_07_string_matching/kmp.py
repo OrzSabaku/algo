@@ -4,7 +4,7 @@
 #  notes/chapters/chapter_07_string_matching/kmp.svg
 
 
-def build_border(pattern: str) -> list[int]:
+def _build_border(pattern: str) -> list[int]:
     """Return the border of given pattern."""
     border = [0] * (len(pattern) + 1)
 
@@ -27,7 +27,7 @@ def build_border(pattern: str) -> list[int]:
 
 def search(text: str, pattern: str) -> int | None:
     """Return the index of the first occurrence of pattern in text."""
-    border = build_border(pattern)
+    border = _build_border(pattern)
     i = 0
     j = 0
 
