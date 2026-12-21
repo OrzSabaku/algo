@@ -42,3 +42,8 @@ def search(text: str, pattern: str) -> int | None:
     #                         ↑
     #                         j
     #
+
+
+if __name__ == "__main__":
+    print(search("Hello, World!", "ld"))
+    print("Hello, World!".index("ld"))
