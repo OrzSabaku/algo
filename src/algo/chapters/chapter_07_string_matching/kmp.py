@@ -27,6 +27,9 @@ def _build_border(pattern: str) -> list[int]:
 
 def search(text: str, pattern: str) -> int | None:
     """Return the index of the first occurrence of pattern in text."""
+    if len(pattern) == 0:
+        return 0
+
     border = _build_border(pattern)
     i = 0
     j = 0
