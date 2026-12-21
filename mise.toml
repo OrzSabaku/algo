@@ -19,3 +19,8 @@ run = "uv run pytest --tb=short --cov --cov-report=term-missing"
 [tasks.ci-local]
 depends = ["ruff", "pyright", "test"]
 description = "Run local CI-equivalent checks"
+
+[env]
+CHAP = "src/algo/chapters/"
+
+# 略語展開・フィジーファインド補完と組み合わせると幸せになれる
