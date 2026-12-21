@@ -1,4 +1,4 @@
-"""Boyer-Moore-Horspool Method"""
+"""Boyer-Moore-Horspool Method."""
 
 
 def _build_skip(pattern: str) -> dict[str, int]:
